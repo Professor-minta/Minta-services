@@ -504,27 +504,27 @@
     <div class="osint-grid">
       <article class="osint-card reveal">
         <h3>Maigret : votre pseudo sur des milliers de sites</h3>
-        <p>Maigret est un outil libre qui cherche un nom d'utilisateur sur plus de 3 000 sites (réseaux sociaux, forums, sites de développeurs) et liste les profils publics trouvés. Il ne pirate rien : il lit seulement ce qui est déjà public.</p>
-        <p>Il produit un rapport : <code>--html</code> pour une page web à ouvrir dans le navigateur, <code>--pdf</code> pour un PDF à garder. Les rapports sont rangés dans le dossier <code>reports</code>.</p>
+        <p>Maigret est un outil libre qui cherche un nom d'utilisateur sur les 500 sites les plus connus, ou sur plus de 3 000 sites avec l'option <code>--all-sites</code> (réseaux sociaux, forums, sites de développeurs), et liste les profils publics trouvés. Il ne pirate rien : il lit seulement ce qui est déjà public.</p>
+        <p>Il produit un rapport : <code>--html</code> pour une page web à ouvrir dans le navigateur, <code>--pdf</code> pour un PDF à garder (il faut alors installer <code>maigret[pdf]</code>, comme ci-contre). Les rapports sont rangés dans le dossier <code>reports</code>.</p>
       </article>
       <article class="osint-card reveal" style="--d:.08s">
         <h3>Sur Kali Linux</h3>
 <pre><code>sudo apt update
 sudo apt install pipx
-pipx install maigret
+pipx install "maigret[pdf]"
 pipx ensurepath
 
-maigret votre_pseudo --html
-maigret votre_pseudo --pdf</code></pre>
+maigret votre_pseudo --all-sites --html
+maigret votre_pseudo --all-sites --pdf</code></pre>
         <p>Ouvrez ensuite <code>reports/report_votre_pseudo.html</code>.</p>
       </article>
       <article class="osint-card reveal" style="--d:.16s">
         <h3>Sur Windows (PowerShell)</h3>
 <pre><code>winget install Python.Python.3.12
 py -m pip install --upgrade pip
-py -m pip install maigret
+py -m pip install "maigret[pdf]"
 
-py -m maigret votre_pseudo --html
+py -m maigret votre_pseudo --all-sites --html
 start .\reports</code></pre>
         <p>Python s'installe une seule fois. Fermez puis rouvrez PowerShell après l'installation.</p>
       </article>
