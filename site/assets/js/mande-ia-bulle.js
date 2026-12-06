@@ -349,12 +349,13 @@
     let row = null;
     let pending = false;
     const paint = () => { pending = false; if (row) updateRow(row, message, true); };
-    state.controller = new AbortController();
+    const controller = new AbortController();
+    state.controller = controller;
     try {
       const body = new FormData();
       body.append('messages', JSON.stringify(history()));
       body.append('language', 'auto');
-      const response = await fetch(`${API}/api/ai/stream`, { method: 'POST', body, credentials: 'include', signal: state.controller.signal });
+      const response = await fetch(`${API}/api/ai/stream`, { method: 'POST', body, credentials: 'include', signal: controller.signal });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
         throw Object.assign(new Error(data.error || 'Mande-IA ne répond pas pour le moment.'), { status: response.status });
@@ -373,7 +374,7 @@
     } catch (error) {
       wait.remove();
       if (error.name === 'AbortError') {
-        if (!row) { lock(false); setStatus(STATUS_IDLE); return; }
+        if (!row) { if (state.controller === controller) { state.controller = null; lock(false); setStatus(STATUS_IDLE); } return; }
       } else {
         const limite = error.status === 429;
         const text = limite
@@ -389,6 +390,7 @@
     }
     if (row) updateRow(row, message, false);
     save();
+    if (state.controller !== controller) return;
     state.controller = null;
     lock(false);
     setStatus(STATUS_IDLE);

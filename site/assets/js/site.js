@@ -134,6 +134,12 @@ document.addEventListener('mande-ia:catalogue', (event) => {
     const prix = [...(offre.extensions || []), ...(offre.formules || []).filter((f) => !periode || f.periode === periode)].map((o) => Number(o.prix)).filter((n) => n > 0);
     if (cible && prix.length && cle !== 'hebergement') cible.textContent = `${fcfa(Math.min(...prix))} FCFA`;
   }
+  for (const cle of ['email', 'hebergement', 'vps']) {
+    const liste = document.querySelector(`[data-liste="${cle}"]`);
+    const formules = catalogue[cle]?.formules;
+    if (!liste || !formules?.length) continue;
+    liste.replaceChildren(...formules.map((f) => { const li = document.createElement('li'); const nom = document.createElement('span'); const montant = document.createElement('b'); nom.textContent = String(f.nom || '').replace(/\s*\(.*\)$/, ''); montant.textContent = `${fcfa(f.prix)} / ${f.periode}`; li.append(nom, montant); return li; }));
+  }
   const domaine = document.querySelector('[data-liste="domaine"]');
   if (domaine && catalogue.domaine?.extensions?.length) {
     const groupes = new Map();
