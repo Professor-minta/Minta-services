@@ -78,3 +78,66 @@
   montrer(0);
   relancer();
 })();
+
+(() => {
+  const top = document.querySelector('.top');
+  if (top) {
+    const onScroll = () => top.classList.toggle('is-scrolled', window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  const cibles = [...document.querySelectorAll('.head, .videos-head, .service, .offre, .brand-card, .boucle li, .diapo, .short, .feature-video, .video-card, .founder-in > *, .faq-in > h2, .faq-list details, .contact-item, .aff-text, .aff-calc, .offres-note, .presentation-actions, .ent-page section > .wrap > *')];
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const groupes = new Map();
+  for (const el of cibles) {
+    if (el.closest('.hero')) continue;
+    const parent = el.parentElement;
+    const rang = groupes.get(parent) || 0;
+    groupes.set(parent, rang + 1);
+    el.style.setProperty('--d', `${Math.min(rang, 5) * 0.08}s`);
+    el.classList.add('reveal');
+  }
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+})();
+
+(() => {
+  const calc = document.querySelector('.aff-calc');
+  if (!calc) return;
+  const fcfa = (n) => `${Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ')} FCFA`;
+  const filleuls = calc.querySelector('#calc-filleuls');
+  const achat = calc.querySelector('#calc-achat');
+  const mois = calc.querySelector('#calc-mois');
+  const an = calc.querySelector('#calc-an');
+  const maj = () => {
+    const parMois = Number(filleuls.value) * Number(achat.value) * 0.15;
+    calc.querySelector('#calc-filleuls-v').textContent = filleuls.value;
+    calc.querySelector('#calc-achat-v').textContent = fcfa(achat.value);
+    mois.textContent = fcfa(parMois);
+    an.textContent = fcfa(parMois * 12);
+    for (const input of [filleuls, achat]) input.style.background = `linear-gradient(90deg, #f2b43c ${((input.value - input.min) / (input.max - input.min)) * 100}%, transparent 0)`;
+  };
+  filleuls.addEventListener('input', maj);
+  achat.addEventListener('input', maj);
+  maj();
+})();
+
+document.addEventListener('mande-ia:catalogue', (event) => {
+  const catalogue = event.detail || {};
+  const fcfa = (n) => `${Number(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ')}`;
+  for (const [cle, offre] of Object.entries(catalogue)) {
+    const cible = document.querySelector(`[data-prix="${cle}"]`);
+    const periode = cible?.dataset.periode;
+    const prix = [...(offre.extensions || []), ...(offre.formules || []).filter((f) => !periode || f.periode === periode)].map((o) => Number(o.prix)).filter((n) => n > 0);
+    if (cible && prix.length && cle !== 'hebergement') cible.textContent = `${fcfa(Math.min(...prix))} FCFA`;
+  }
+  const domaine = document.querySelector('[data-liste="domaine"]');
+  if (domaine && catalogue.domaine?.extensions?.length) {
+    const groupes = new Map();
+    for (const e of catalogue.domaine.extensions) groupes.set(e.prix, [...(groupes.get(e.prix) || []), e.id]);
+    domaine.replaceChildren(...[...groupes].map(([prix, ids]) => { const li = document.createElement('li'); const nom = document.createElement('span'); const montant = document.createElement('b'); nom.textContent = ids.join(', '); montant.textContent = fcfa(prix); li.append(nom, montant); return li; }));
+  }
+});

@@ -48,3 +48,10 @@ Dans `site/index.html`, chaque vidéo a un attribut `data-youtube=""`. Mets-y l'
 ## Les e-mails à créer
 
 Dans aaPanel, **Mail Server**, vérifie que ces boîtes existent sur le domaine `mintaservices.com` : `contact`, `academy`, `ia`, `data` et `entrepreneuriat`. Une boîte qui n'existe pas renvoie les messages à l'expéditeur.
+
+## La bulle Mande-IA et les offres
+
+- `site/assets/js/mande-ia-bulle.js` et `site/assets/css/mande-ia-bulle.css` : la bulle Mande-IA en bas à droite (réponses en direct, mot par mot, depuis `ia.mintaservices.com/api/ai/stream`). Elle est aussi chargée par Minta Academy et Minta Entrepreneurship.
+- Pour qu'elle réponde, Mande-IA doit autoriser ce site : variable `CORS_ORIGINS=https://mintaservices.com,https://www.mintaservices.com` (valeur par défaut) dans le `.env` de Mande-IA.
+- Les prix de la section « Prix » sont relus dans le catalogue de Mande-IA (`connectors/catalogue.json`) à chaque visite : changer un prix là-bas suffit.
+- Un lien `https://mintaservices.com/?ref=CODE` garde le code d'affiliation 30 jours et l'ajoute à tous les liens vers Mande-IA.

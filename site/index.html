@@ -14,10 +14,11 @@
 <meta property="og:image" content="https://mintaservices.com/assets/images/partage.jpg">
 <link rel="icon" href="assets/logos/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,700;125,700;125,800&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,18 +50,19 @@
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#" aria-label="Minta Services, accueil">
-      <img src="assets/logos/minta-services.webp" alt="" width="44" height="44">
-      <span class="brand-text"><strong>Minta Services</strong><small>African Technology Solution</small></span>
+    <a class="brand brand-logo-blanc" href="#" aria-label="Minta Services, African Technology Solution, accueil">
+      <img src="assets/images/logo-minta-horizontal.webp" alt="Minta Services, African Technology Solution" width="722" height="120">
     </a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="#services">Services</a>
+      <a href="#offres">Prix</a>
+      <a href="#affiliation">Affiliation</a>
       <a href="#ecosysteme">Écosystème</a>
       <a href="#videos">Vidéos</a>
-      <a href="#fondateur">Fondateur</a>
-      <a href="#faq">FAQ</a>
+      <a href="academy/">Academy</a>
       <a href="#contact">Contact</a>
+      <a class="nav-ia" href="https://ia.mintaservices.com" data-mande-ia=""><img src="assets/logos/mande-ia.webp" alt="" width="22" height="22">Mande-IA</a>
       <a class="nav-cta" href="https://wa.me/22377295259?text=Bonjour%20Minta%20Services%2C%20j%E2%80%99ai%20un%20projet." target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </div>
@@ -71,11 +73,12 @@
 <section class="hero">
   <div class="hero-in">
     <div class="hero-text">
-      <h1>Solutions technologiques africaines, de A à Z.</h1>
+      <p class="hero-kicker"><span class="kicker-dot" aria-hidden="true"></span>Nouveau : créez votre site en discutant avec Mande-IA</p>
+      <h1>Solutions technologiques <span class="h1-grad">africaines</span>, de A à Z.</h1>
       <p class="hero-lead">Minta Services crée vos sites web, gère vos serveurs, enregistre vos noms de domaine et installe chez vous Mande-IA, l'intelligence artificielle qui parle bambara. Depuis Ségou et Bamako, pour tout le Mali.</p>
       <div class="actions">
-        <a class="btn btn-orange" href="https://wa.me/22377295259?text=Bonjour%20Minta%20Services%2C%20je%20souhaite%20un%20devis%20pour%20%3A%20" target="_blank" rel="noopener">Demander un devis sur WhatsApp</a>
-        <a class="btn btn-ghost" href="#services">Voir nos services</a>
+        <a class="btn btn-orange btn-shine" href="https://ia.mintaservices.com/?mode=site" data-mande-ia="site"><img src="assets/logos/mande-ia.webp" alt="" width="26" height="26">Créer mon site avec l'IA</a>
+        <a class="btn btn-ghost" href="https://wa.me/22377295259?text=Bonjour%20Minta%20Services%2C%20je%20souhaite%20un%20devis%20pour%20%3A%20" target="_blank" rel="noopener">Demander un devis sur WhatsApp</a>
       </div>
       <ul class="proof">
         <li><strong>Entreprise malienne</strong>Missira, Ségou, et Bamako</li>
@@ -161,6 +164,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
         <h3>Création de sites web</h3>
         <p>Sites vitrines, boutiques en ligne et pages professionnelles, rapides sur téléphone et pensés pour transformer vos visiteurs en clients.</p>
+        <a class="more" href="https://ia.mintaservices.com/?mode=site" data-mande-ia="site">Créer le mien avec Mande-IA</a>
       </article>
       <article class="service">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>
@@ -172,6 +176,7 @@
         <h3>Noms de domaine</h3>
         <p>Réservation et configuration de votre adresse, avec le DNS et les e-mails professionnels.</p>
         <p class="chips"><span>.com</span><span>.ml</span><span>.africa</span><span>.net</span><span>.org</span></p>
+        <a class="more" href="#offres">Voir les prix</a>
       </article>
       <article class="service">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -190,6 +195,118 @@
         <p>Mises à jour, sauvegardes, corrections et conseils. Une période d'ajustements gratuits est incluse après chaque livraison.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="offres" id="offres" aria-labelledby="offres-titre">
+  <div class="wrap">
+    <div class="head head-dark">
+      <p class="eyebrow">Prix en FCFA · Orange Money, Moov Money, Wave</p>
+      <h2 id="offres-titre">Nos offres, commandées en quelques clics avec Mande-IA</h2>
+      <p>Choisissez, commandez dans Mande-IA : Minta Services vérifie, confirme sur WhatsApp et livre. Vous avez une question ? Demandez à Mande-IA, il connaît tous nos prix.</p>
+    </div>
+    <div class="offre-grid">
+      <article class="offre offre-star">
+        <span class="offre-tag">Nouveau</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>
+        <h3>Votre site créé par l'IA</h3>
+        <p class="offre-prix"><strong>Gratuit</strong><span>1 site sur nom.mintaservices.com</span></p>
+        <ul>
+          <li>Décrivez votre activité comme sur WhatsApp</li>
+          <li>Textes, mise en page et version téléphone</li>
+          <li>En ligne tout de suite, avec HTTPS</li>
+          <li>Jusqu'à 10 sites avec Mande-IA Pro</li>
+        </ul>
+        <a class="btn btn-orange" href="https://ia.mintaservices.com/?mode=site" data-mande-ia="site">Créer mon site</a>
+      </article>
+      <article class="offre">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+        <h3>Nom de domaine</h3>
+        <p class="offre-prix"><small>dès</small><strong data-prix="domaine">12 500 FCFA</strong><span>par an</span></p>
+        <ul class="offre-liste" data-liste="domaine">
+          <li><span>.com</span><b>12 500</b></li>
+          <li><span>.net, .org</span><b>14 000</b></li>
+          <li><span>.africa</span><b>15 000</b></li>
+          <li><span>.ml</span><b>20 000</b></li>
+        </ul>
+        <a class="btn btn-line" href="https://ia.mintaservices.com/?mode=domaine" target="_blank" rel="noopener">Réserver mon domaine</a>
+      </article>
+      <article class="offre">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <h3>E-mail professionnel</h3>
+        <p class="offre-prix"><small>dès</small><strong data-prix="email" data-periode="an">6 000 FCFA</strong><span>par an</span></p>
+        <ul class="offre-liste" data-liste="email">
+          <li><span>1 boîte e-mail</span><b>6 000 / an</b></li>
+          <li><span>5 boîtes e-mail</span><b>20 000 / an</b></li>
+          <li><span>Google Workspace</span><b>5 000 / mois</b></li>
+        </ul>
+        <a class="btn btn-line" href="https://ia.mintaservices.com/?mode=email" target="_blank" rel="noopener">Commander mes e-mails</a>
+      </article>
+      <article class="offre">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18z"/></svg>
+        <h3>Hébergement de site</h3>
+        <p class="offre-prix"><small>dès</small><strong data-prix="hebergement">2 500 FCFA</strong><span>par mois</span></p>
+        <ul class="offre-liste" data-liste="hebergement">
+          <li><span>WordPress</span><b>2 500 / mois</b></li>
+          <li><span>Site Mande-IA sur votre domaine</span><b>15 000 / an</b></li>
+        </ul>
+        <a class="btn btn-line" href="https://ia.mintaservices.com/?mode=hebergement" target="_blank" rel="noopener">Héberger mon site</a>
+      </article>
+      <article class="offre">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>
+        <h3>Serveur VPS avec aaPanel</h3>
+        <p class="offre-prix"><small>dès</small><strong data-prix="vps" data-periode="mois">6 000 FCFA</strong><span>par mois</span></p>
+        <ul class="offre-liste" data-liste="vps">
+          <li><span>VPS 1 · 1 Go</span><b>6 000 / mois</b></li>
+          <li><span>VPS 2 · 2 Go</span><b>11 000 / mois</b></li>
+          <li><span>VPS 4 · 4 Go</span><b>20 000 / mois</b></li>
+        </ul>
+        <a class="btn btn-line" href="https://ia.mintaservices.com/?mode=vps" target="_blank" rel="noopener">Commander un VPS</a>
+      </article>
+      <article class="offre">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>
+        <h3>Mande-IA Pro</h3>
+        <p class="offre-prix"><strong>3 000 FCFA</strong><span>par mois</span></p>
+        <ul class="offre-liste">
+          <li><span>Pro Semaine</span><b>1 000</b></li>
+          <li><span>Pro Mois</span><b>3 000</b></li>
+          <li><span>Pro 3 mois</span><b>8 000</b></li>
+        </ul>
+        <a class="btn btn-line" href="https://ia.mintaservices.com" target="_blank" rel="noopener">Passer à Pro</a>
+      </article>
+    </div>
+    <p class="offres-note">Toutes les offres et les commandes : <a href="https://ia.mintaservices.com/services" target="_blank" rel="noopener">ia.mintaservices.com/services</a>. Une question ? <a href="https://ia.mintaservices.com" data-mande-ia="prix">Demandez à Mande-IA</a>.</p>
+  </div>
+</section>
+
+<section class="affiliation" id="affiliation" aria-labelledby="affiliation-titre">
+  <div class="wrap aff-in">
+    <div class="aff-text">
+      <p class="eyebrow">Programme d'affiliation</p>
+      <h2 id="affiliation-titre">Recommandez Minta Services, gagnez <span class="h1-grad">15&nbsp;%</span> pendant 12 mois.</h2>
+      <p class="aff-lead">Partagez votre lien à vos amis, à votre groupe WhatsApp ou sur TikTok. Chaque personne qui crée son compte avec votre lien devient votre filleul, et chacun de ses achats vous rapporte une commission.</p>
+      <ol class="aff-steps">
+        <li><strong>Obtenez votre lien</strong>Compte Mande-IA gratuit, puis « Programme d'affiliation ».</li>
+        <li><strong>Partagez-le</strong>Votre filleul a 30 jours pour créer son compte.</li>
+        <li><strong>Recevez vos gains</strong>15 % de ses achats pendant 12 mois, payés chaque mois sur Orange Money, Moov ou Wave.</li>
+      </ol>
+      <div class="actions">
+        <a class="btn btn-orange btn-shine" href="https://ia.mintaservices.com/?mode=affiliation" target="_blank" rel="noopener">Obtenir mon lien</a>
+        <a class="btn btn-ghost" href="https://ia.mintaservices.com" data-mande-ia="affiliation">Poser une question</a>
+      </div>
+    </div>
+    <form class="aff-calc" aria-labelledby="calc-titre" onsubmit="return false">
+      <h3 id="calc-titre">Combien pouvez-vous gagner ?</h3>
+      <label for="calc-filleuls">Nombre de filleuls <output id="calc-filleuls-v" for="calc-filleuls">10</output></label>
+      <input id="calc-filleuls" type="range" min="1" max="100" value="10">
+      <label for="calc-achat">Achats par filleul et par mois <output id="calc-achat-v" for="calc-achat">3 000 FCFA</output></label>
+      <input id="calc-achat" type="range" min="1000" max="30000" step="500" value="3000">
+      <div class="calc-out">
+        <div><span>Par mois</span><strong id="calc-mois">4 500 FCFA</strong></div>
+        <div><span>Sur 12 mois</span><strong id="calc-an">54 000 FCFA</strong></div>
+      </div>
+      <p class="calc-note">Exemple : 10 filleuls en Mande-IA Pro Mois (3 000 FCFA) vous rapportent 4 500 FCFA chaque mois. Commandes annulées ou remboursées exclues.</p>
+    </form>
   </div>
 </section>
 
@@ -357,6 +474,14 @@
         <p>Non. Nos formations sont payantes et se suivent en direct, avec un formateur sur Google Meet depuis Ségou. Ce qui est gratuit : nos vidéos sur WhatsApp et les réseaux sociaux, pour découvrir nos services, et 5 questions par jour à Mande-IA. La formation tech : 12 séances du 11 au 28 janvier 2027, du lundi au jeudi de 18 h à 20 h, 75 000 FCFA (50 000 FCFA pour les étudiants), 15 places. Voir <a href="academy/bamako.html">le programme et l'inscription</a>.</p>
       </details>
       <details>
+        <summary>Comment créer mon site avec Mande-IA ?</summary>
+        <p>Touchez la bulle Mande-IA en bas de l'écran, puis « Créer mon site », et décrivez votre activité : nom, ce que vous vendez, ville, horaires, numéro WhatsApp. Avec un compte gratuit, votre site est en ligne en quelques minutes sur nom.mintaservices.com. Vous pourrez ensuite le mettre sur votre propre domaine.</p>
+      </details>
+      <details>
+        <summary>Comment fonctionne le programme d'affiliation ?</summary>
+        <p>Créez votre compte Mande-IA, ouvrez « Programme d'affiliation » et partagez votre lien. Toute personne qui crée son compte dans les 30 jours devient votre filleul : vous recevez 15 % de ses achats pendant 12 mois, payés chaque mois sur Orange Money, Moov ou Wave. <a href="#affiliation">En savoir plus</a>.</p>
+      </details>
+      <details>
         <summary>Pouvez-vous installer Mande-IA dans notre entreprise ?</summary>
         <p>Oui. Nous installons Mande-IA dans vos locaux, avec une interface pour toute l'équipe, vos documents et une formation. Il fonctionne sans internet. Le prix est fixé sur devis : voir <a href="academy/entreprises.html">le pack entreprise</a>.</p>
       </details>
@@ -394,20 +519,22 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-brand">
-      <img src="assets/logos/minta-services.webp" alt="" width="64" height="64" loading="lazy">
-      <p><strong>Minta Services</strong>African Technology Solution<br>Missira, Ségou, Mali</p>
+    <div class="foot-brand foot-brand-logo">
+      <img src="assets/images/logo-minta-services-transparent.webp" alt="Minta Services, African Technology Solution" width="776" height="490" loading="lazy">
+      <p>Missira, Ségou, Mali<br><a href="mailto:contact@mintaservices.com">contact@mintaservices.com</a></p>
     </div>
     <ul class="foot-eco">
       <li><img src="assets/logos/mande-ia.webp" alt="" width="36" height="36" loading="lazy"><span><a href="https://ia.mintaservices.com">Mande-IA</a></span></li>
       <li><img src="assets/logos/minta-academy.webp" alt="" width="36" height="36" loading="lazy"><span><a href="academy/">Minta Academy</a></span></li>
       <li><img src="assets/logos/data-collections.webp" alt="" width="36" height="36" loading="lazy"><span><a href="https://data.mintaservices.com">Data-Collections</a></span></li>
+      <li><img src="assets/logos/mande-ia.webp" alt="" width="36" height="36" loading="lazy"><span><a href="https://ia.mintaservices.com/?mode=affiliation">Programme d'affiliation</a></span></li>
       <li><img src="assets/logos/entrepreneurship.webp" alt="" width="36" height="36" loading="lazy"><span><a href="entrepreneuriat/">Entrepreneuriat</a></span></li>
     </ul>
   </div>
   <p class="wrap copy">© <span id="annee">2026</span> Minta Services. Tous droits réservés.</p>
 </footer>
 
-<script src="assets/js/site.js?v=2" defer></script>
+<script src="assets/js/site.js?v=3" defer></script>
+<script src="assets/js/mande-ia-bulle.js?v=1" defer></script>
 </body>
 </html>
