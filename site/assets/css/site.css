@@ -512,7 +512,7 @@ body { background: var(--snow); }
 .founder { background: var(--snow); }
 .faq { background: #ffffff; }
 .eyebrow, .pilier-tag { color: var(--blue) !important; }
-.head h2 { color: var(--ink); }
+.eco-piliers .head h2, .presentation .head h2, .offres .head h2, .vitrine .head h2, .videos .head h2, .realisations .head h2 { color: var(--ink); }
 .hero .h1-grad { background-image: linear-gradient(100deg, #7dd3fc 0%, #fdba74 50%, #f28c28 70%, #7dd3fc 100%); }
 .eco-piliers .h1-grad, .vitrine .h1-grad, .wa-ia .h1-grad { background-image: linear-gradient(100deg, #1d4ed8 0%, #2563eb 40%, #ea580c 70%, #1d4ed8 100%); }
 .head h2::after { background: linear-gradient(90deg, var(--blue), #f28c28); }
@@ -673,3 +673,4 @@ a.contact-item:hover { border-color: var(--blue); }
 .realisations-actions { margin-top: 28px; }
 .nav a { flex: none; }
 @media (min-width: 1181px) and (max-width: 1400px) { .nav a { padding: 9px 7px; } .nav .nav-ia, .nav .nav-cta { padding: 8px 12px; } }
+.ent-page { background: var(--night); }
