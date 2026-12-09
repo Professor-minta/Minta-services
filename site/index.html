@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,700;125,700;125,800&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=11">
+<link rel="stylesheet" href="assets/css/site.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,6 +46,7 @@
 </script>
 </head>
 <body>
+<div class="scroll-bar" aria-hidden="true"></div>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="top">
@@ -111,6 +112,8 @@
     </div>
   </div>
 </aside>
+
+<div class="ticker" aria-hidden="true"><div><span>Sites web</span><span>Noms de domaine .com et .ml</span><span>E-mails professionnels</span><span>Serveurs VPS aaPanel</span><span>VPN sécurisé 3X-UI</span><span>Mande-IA en bambara</span><span>Formation tech</span><span>Support et maintenance</span><span>Sites web</span><span>Noms de domaine .com et .ml</span><span>E-mails professionnels</span><span>Serveurs VPS aaPanel</span><span>VPN sécurisé 3X-UI</span><span>Mande-IA en bambara</span><span>Formation tech</span><span>Support et maintenance</span></div></div>
 
 <section class="eco eco-piliers" id="ecosysteme" aria-labelledby="eco-titre">
   <div class="decor-flottant" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -537,6 +540,40 @@
   </div>
 </section>
 
+<section class="a-la-une" id="a-la-une" aria-labelledby="une-titre">
+  <div class="wrap">
+    <div class="une-tete">
+      <div class="head">
+        <p class="eyebrow">À la une ce mois-ci</p>
+        <h2 id="une-titre">Nos offres du moment</h2>
+      </div>
+      <div class="une-fleches"><button type="button" data-une="-1" aria-label="Offre précédente">‹</button><button type="button" data-une="1" aria-label="Offre suivante">›</button></div>
+    </div>
+    <div class="une-rail" tabindex="0" aria-label="Offres du moment, faites défiler">
+      <article class="une-carte">
+        <div class="une-img"><img src="assets/images/photos/sites-web.webp" alt="Une conceptrice web malienne travaille sur la maquette d'un site" width="1200" height="675" loading="lazy"><span class="une-badge">Offert</span></div>
+        <div class="une-corps"><h3>Votre site vitrine en démo</h3><p>Nous préparons un aperçu réel de votre site en 24 à 48 h. Vous payez seulement s'il vous plaît.</p><a class="btn btn-orange" href="#maquette-gratuite">Recevoir ma maquette</a></div>
+      </article>
+      <article class="une-carte">
+        <div class="une-img"><img src="assets/images/photos/intelligence-artificielle.webp" alt="Un jeune Malien parle à Mande-IA sur son téléphone" width="1200" height="675" loading="lazy"><span class="une-badge">Gratuit</span></div>
+        <div class="une-corps"><h3>Votre site créé par Mande-IA</h3><p>Décrivez votre activité comme sur WhatsApp : votre site est en ligne en quelques minutes.</p><a class="btn btn-orange" href="https://ia.mintaservices.com/?mode=site" data-mande-ia="site">Créer mon site</a></div>
+      </article>
+      <article class="une-carte">
+        <div class="une-img"><img src="assets/images/photos/formation.webp" alt="Un formateur anime une séance de formation tech" width="1200" height="675" loading="lazy"><span class="une-badge">11 janvier</span></div>
+        <div class="une-corps"><h3>Formation tech en direct</h3><p>12 séances sur Google Meet, du domaine à l'IA locale. 75 000 FCFA, 15 places.</p><a class="btn btn-orange" href="academy/bamako.html">Réserver ma place</a></div>
+      </article>
+      <article class="une-carte">
+        <div class="une-img"><img src="assets/images/photos/solutions-informatiques.webp" alt="Une ingénieure informatique vérifie des serveurs" width="1200" height="675" loading="lazy"><span class="une-badge">Dès 6 000 FCFA</span></div>
+        <div class="une-corps"><h3>Votre serveur VPS avec aaPanel</h3><p>Installé, sécurisé et suivi par notre équipe, avec HTTPS pour tous vos sites.</p><a class="btn btn-orange" href="#offres">Voir les prix</a></div>
+      </article>
+      <article class="une-carte">
+        <div class="une-img"><img src="assets/images/photos/entrepreneurs.webp" alt="De jeunes entrepreneurs maliens" width="1200" height="675" loading="lazy"><span class="une-badge">15 %</span></div>
+        <div class="une-corps"><h3>Gagnez avec l'affiliation</h3><p>Recommandez Minta Services et recevez 15 % des achats de vos filleuls pendant 12 mois.</p><a class="btn btn-orange" href="#affiliation">Obtenir mon lien</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="videos" id="videos" aria-labelledby="videos-titre">
   <div class="wrap">
     <div class="videos-head">
@@ -836,7 +873,7 @@ start .\reports</code></pre>
   <p class="wrap copy">© <span id="annee">2026</span> Minta Services. Tous droits réservés.</p>
 </footer>
 
-<script src="assets/js/site.js?v=3" defer></script>
+<script src="assets/js/site.js?v=4" defer></script>
 <script src="assets/js/mande-ia-bulle.js?v=2" defer></script>
 </body>
 </html>

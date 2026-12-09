@@ -87,7 +87,7 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  const cibles = [...document.querySelectorAll('.head, .videos-head, .service, .offre, .brand-card, .boucle li, .diapo, .short, .feature-video, .video-card, .founder-in > *, .faq-in > h2, .faq-list details, .contact-item, .aff-text, .aff-calc, .offres-note, .presentation-actions, .ent-page section > .wrap > *')];
+  const cibles = [...document.querySelectorAll('.head, .une-carte, .videos-head, .service, .offre, .brand-card, .boucle li, .diapo, .short, .feature-video, .video-card, .founder-in > *, .faq-in > h2, .faq-list details, .contact-item, .aff-text, .aff-calc, .offres-note, .presentation-actions, .ent-page section > .wrap > *')];
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const groupes = new Map();
   for (const el of cibles) {
@@ -147,3 +147,28 @@ document.addEventListener('mande-ia:catalogue', (event) => {
     domaine.replaceChildren(...[...groupes].map(([prix, ids]) => { const li = document.createElement('li'); const nom = document.createElement('span'); const montant = document.createElement('b'); nom.textContent = ids.join(', '); montant.textContent = fcfa(prix); li.append(nom, montant); return li; }));
   }
 });
+
+(() => {
+  const bar = document.querySelector('.scroll-bar');
+  if (bar) {
+    const maj = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+    addEventListener('scroll', maj, { passive: true });
+    maj();
+  }
+  const rail = document.querySelector('.une-rail');
+  if (!rail) return;
+  const pas = () => (rail.querySelector('.une-carte')?.offsetWidth || 300) + 18;
+  document.querySelectorAll('[data-une]').forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: pas() * Number(b.dataset.une) })));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let pause = false;
+  const zones = [rail, document.querySelector('.une-fleches')].filter(Boolean);
+  zones.forEach((z) => {
+    ['pointerenter', 'focusin', 'touchstart'].forEach((e) => z.addEventListener(e, () => { pause = true; }, { passive: true }));
+    ['pointerleave', 'focusout'].forEach((e) => z.addEventListener(e, () => { pause = false; }));
+  });
+  setInterval(() => {
+    if (pause || document.hidden) return;
+    const fin = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+    rail.scrollTo({ left: fin ? 0 : rail.scrollLeft + pas() });
+  }, 5000);
+})();
