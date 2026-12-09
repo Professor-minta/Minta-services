@@ -509,6 +509,7 @@ body { background: var(--snow); }
 .eco-piliers, .offres, .wa-ia, .osint { background: #ffffff; border-top: 0; }
 .presentation, .vitrine, .videos, .contact { background: var(--snow); border-top: 0; border-bottom: 0; }
 .services { background: #ffffff; }
+.services-detail { background: var(--snow); }
 .founder { background: var(--snow); }
 .faq { background: #ffffff; }
 .eyebrow, .pilier-tag { color: var(--blue) !important; }

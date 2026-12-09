@@ -108,8 +108,8 @@
     academy: {
       label: 'Formation',
       question: 'Parlez-moi de Minta Academy.',
-      reponse: () => 'Minta Academy, en direct sur Google Meet avec le Professeur Minta :\n\n- **Formation tech** : 12 séances du 11 au 28 janvier 2027, du lundi au jeudi de 18 h à 20 h. Domaine, serveur, aaPanel, Node.js, IA locale, Claude et Claude Code. **75 000 FCFA**, 50 000 FCFA pour les étudiants. 15 places.\n- **Practical English** : 3 mois d\'anglais parlé, **15 000 FCFA par mois**.',
-      actions: () => [{ label: 'Formation tech', href: 'https://mintaservices.com/academy/bamako.html' }, { label: 'Practical English', href: 'https://mintaservices.com/academy/anglais.html' }]
+      reponse: () => 'Minta Academy, formation tech en direct sur Google Meet :\n\n- **Formation tech** : 12 séances du 11 au 28 janvier 2027, du lundi au jeudi de 18 h à 20 h. Domaine, serveur, aaPanel, Node.js, IA locale, Claude et Claude Code. **75 000 FCFA**, 50 000 FCFA pour les étudiants. 15 places.',
+      actions: () => [{ label: 'Formation tech', href: 'https://mintaservices.com/academy/bamako.html' }]
     }
   };
   const PUCES = ['site', 'prix', 'email', 'affiliation', 'pro', 'vps', 'academy'];
