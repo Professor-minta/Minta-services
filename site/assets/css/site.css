@@ -712,4 +712,4 @@ a.contact-item:hover { border-color: var(--blue); }
 .une-corps h3 { font-size: 1.2rem; color: var(--navy); }
 .une-corps p { margin: 0; color: var(--mute-l); font-size: 15.5px; flex: 1; }
 .une-corps .btn { align-self: stretch; white-space: nowrap; font-size: 15.5px; padding-inline: 14px; }
-@media (prefers-reduced-motion: reduce) { .ticker div { animation: none; } .une-carte, .une-img img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ticker div { animation: none; } .une-rail { scroll-behavior: auto; } .une-carte, .une-img img { transition: none; } }

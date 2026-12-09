@@ -161,8 +161,11 @@ document.addEventListener('mande-ia:catalogue', (event) => {
   document.querySelectorAll('[data-une]').forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: pas() * Number(b.dataset.une) })));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let pause = false;
-  ['pointerenter', 'focusin', 'touchstart'].forEach((e) => rail.addEventListener(e, () => { pause = true; }, { passive: true }));
-  ['pointerleave', 'focusout'].forEach((e) => rail.addEventListener(e, () => { pause = false; }));
+  const zones = [rail, document.querySelector('.une-fleches')].filter(Boolean);
+  zones.forEach((z) => {
+    ['pointerenter', 'focusin', 'touchstart'].forEach((e) => z.addEventListener(e, () => { pause = true; }, { passive: true }));
+    ['pointerleave', 'focusout'].forEach((e) => z.addEventListener(e, () => { pause = false; }));
+  });
   setInterval(() => {
     if (pause || document.hidden) return;
     const fin = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
