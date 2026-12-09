@@ -685,3 +685,31 @@ a.contact-item:hover { border-color: var(--blue); }
 .bvt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .bvt-lien { font-weight: 700; color: #fff; text-underline-offset: 4px; }
 @media (max-width: 640px) { .bvt-actions, .bvt-actions .btn { width: 100%; } .bvt-actions .btn { justify-content: center; } .bvt-lien { margin: 0 auto; } }
+
+/* Style vitrine : barre de lecture, bandeau défilant, offres à la une */
+.scroll-bar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 30; background: linear-gradient(90deg, var(--blue), var(--orange), #1c9b4b); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.ticker { background: #fff; color: var(--navy); overflow: hidden; white-space: nowrap; padding: 15px 0; border-bottom: 1px solid var(--line-l); }
+.ticker div { display: inline-flex; animation: defile 45s linear infinite; }
+.ticker span { display: inline-flex; align-items: center; padding: 0 22px; font-weight: 800; font-size: 14.5px; letter-spacing: .06em; text-transform: uppercase; font-stretch: 112%; }
+.ticker span::after { content: ""; width: 8px; height: 8px; margin-left: 44px; border-radius: 50%; background: var(--orange); }
+.ticker span:nth-child(3n+1)::after { background: var(--blue); } .ticker span:nth-child(3n+2)::after { background: #1c9b4b; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+.a-la-une { background: var(--snow); color: var(--ink); padding: clamp(56px, 8vw, 104px) 0; overflow: hidden; }
+.une-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.une-fleches { display: flex; gap: 8px; flex: none; }
+.une-fleches button { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--line-l); background: #fff; color: var(--navy); font-size: 26px; line-height: 1; cursor: pointer; transition: background .2s, color .2s, transform .15s; }
+.une-fleches button:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+.une-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 31%); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 18px; scrollbar-width: thin; }
+@media (max-width: 720px) { .une-rail { grid-auto-columns: 82%; } }
+.une-carte { scroll-snap-align: start; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line-l); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(10, 29, 85, .08); transition: transform .3s cubic-bezier(.2, .8, .3, 1), box-shadow .3s; }
+.une-carte:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10, 29, 85, .16); }
+.une-img { position: relative; overflow: hidden; }
+.une-img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .3, 1); }
+.une-carte:hover .une-img img { transform: scale(1.07); }
+.une-badge { position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: #d62631; color: #fff; font-weight: 800; font-size: 13px; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
+.une-corps { display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 22px; flex: 1; }
+.une-corps h3 { font-size: 1.2rem; color: var(--navy); }
+.une-corps p { margin: 0; color: var(--mute-l); font-size: 15.5px; flex: 1; }
+.une-corps .btn { align-self: stretch; white-space: nowrap; font-size: 15.5px; padding-inline: 14px; }
+@media (prefers-reduced-motion: reduce) { .ticker div { animation: none; } .une-carte, .une-img img { transition: none; } }
