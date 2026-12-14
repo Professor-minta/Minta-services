@@ -96,19 +96,19 @@
     affiliation: {
       label: 'Programme d’affiliation',
       question: 'Comment marche le programme d’affiliation ?',
-      reponse: () => 'Gagnez de l\'argent en recommandant Minta Services :\n\n1. Créez votre compte Mande-IA gratuit, puis touchez **Obtenir mon lien**.\n2. Partagez votre lien : toute personne qui crée son compte dans les **30 jours** devient votre filleul.\n3. Vous recevez **15 % de ses achats pendant 12 mois** : Mande-IA Pro, domaines, hébergement, VPS et e-mails.\n\nMinta Services vous paie chaque mois sur Orange Money, Moov ou Wave.',
+      reponse: () => 'Gagnez de l\'argent en recommandant Minta Services :\n\n1. Créez votre compte Mande-IA, puis touchez **Obtenir mon lien**.\n2. Partagez votre lien : toute personne qui crée son compte dans les **30 jours** devient votre filleul.\n3. Vous recevez **15 % de ses achats pendant 12 mois** : Mande-IA Pro, domaines, hébergement, VPS et e-mails.\n\nMinta Services vous paie chaque mois sur Orange Money, Moov ou Wave.',
       actions: () => [{ label: 'Obtenir mon lien', href: appUrl({ mode: 'affiliation' }) }]
     },
     pro: {
       label: 'Mande-IA Pro',
       question: 'Que donne Mande-IA Pro ?',
-      reponse: () => 'Le plan gratuit donne **5 questions par jour** et 1 site. **Mande-IA Pro** donne jusqu\'à 100 questions par jour, jusqu\'à 10 sites sans la mention « Créé avec Mande-IA », et des minutes d\'appel vocal :\n\n- **Pro Semaine** : 1 000 FCFA\n- **Pro Mois** : 3 000 FCFA\n- **Pro 3 mois** : 8 000 FCFA',
+      reponse: () => 'Sans abonnement, vous avez **5 questions gratuites par jour** et 1 site. **Mande-IA Pro** donne jusqu\'à 100 questions par jour, jusqu\'à 10 sites sans la mention « Créé avec Mande-IA », et des minutes d\'appel vocal :\n\n- **Pro Semaine** : 1 000 FCFA\n- **Pro Mois** : 3 000 FCFA\n- **Pro 3 mois** : 8 000 FCFA',
       actions: () => [{ label: 'Passer à Pro', href: appUrl() }]
     },
     academy: {
       label: 'Formation',
       question: 'Parlez-moi de Minta Academy.',
-      reponse: () => 'Minta Academy, formation tech en direct sur Google Meet :\n\n- **Formation tech** : 12 séances du 11 au 28 janvier 2027, du lundi au jeudi de 18 h à 20 h. Domaine, serveur, aaPanel, Node.js, IA locale, Claude et Claude Code. **75 000 FCFA**, 50 000 FCFA pour les étudiants. 15 places.',
+      reponse: () => 'Minta Academy, formation tech en présentiel :\n\n- **Formation tech** : 8 séances de 3 h sur 4 semaines, du 9 au 31 janvier 2027, le samedi et le dimanche de 15 h à 18 h. Domaine, serveur, aaPanel, Node.js, IA locale, Claude et Claude Code. **75 000 FCFA**, 50 000 FCFA pour les étudiants. 15 places.',
       actions: () => [{ label: 'Formation tech', href: 'https://mintaservices.com/academy/bamako.html' }]
     }
   };
@@ -378,7 +378,7 @@
       } else {
         const limite = error.status === 429;
         const text = limite
-          ? `${error.message || 'Vous avez utilisé vos questions gratuites du jour.'}\n\nCréez votre compte gratuit sur Mande-IA ou passez à Pro pour continuer.`
+          ? `${error.message || 'Vous avez utilisé vos questions gratuites du jour.'}\n\nCréez votre compte sur Mande-IA ou passez à Pro pour continuer.`
           : `${message.content ? `${message.content}\n\n` : ''}${error.status ? error.message : 'Je n’arrive pas à joindre Mande-IA depuis cette page.'} Vous pouvez continuer directement dans l'application.`;
         message.content = text;
         message.error = !limite && !row;
@@ -398,7 +398,7 @@
 
   const sitePrompt = (description) => {
     const href = appUrl({ mode: 'site', texte: `Crée mon site : ${description}` });
-    return typewrite(`Parfait, j'ai votre description. Touchez **Créer mon site avec Mande-IA** : la demande est déjà écrite pour vous. Connectez-vous avec Google ou votre e-mail (c'est gratuit), et votre site est en ligne en quelques minutes sur **nom.mintaservices.com**.\n\nVous pourrez ensuite le modifier en écrivant, par exemple « mets mes prix » ou « change les couleurs en vert ».`, [{ label: 'Créer mon site avec Mande-IA', href }, { label: 'Voir les prix', topic: 'prix' }]);
+    return typewrite(`Parfait, j'ai votre description. Touchez **Créer mon site avec Mande-IA** : la demande est déjà écrite pour vous. Connectez-vous avec Google ou votre e-mail, et votre site est en ligne en quelques minutes sur **nom.mintaservices.com**.\n\nVous pourrez ensuite le modifier en écrivant, par exemple « mets mes prix » ou « change les couleurs en vert ».`, [{ label: 'Créer mon site avec Mande-IA', href }, { label: 'Voir les prix', topic: 'prix' }]);
   };
 
   const submit = (text) => {
