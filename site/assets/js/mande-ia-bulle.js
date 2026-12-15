@@ -108,7 +108,7 @@
     academy: {
       label: 'Formation',
       question: 'Parlez-moi de Minta Academy.',
-      reponse: () => 'Minta Academy, formation tech en présentiel :\n\n- **Formation tech** : 8 séances de 3 h sur 4 semaines, du 9 au 31 janvier 2027, le samedi et le dimanche de 15 h à 18 h. Domaine, serveur, aaPanel, Node.js, IA locale, Claude et Claude Code. **75 000 FCFA**, 50 000 FCFA pour les étudiants. 15 places.',
+      reponse: () => 'Minta Academy, formation tech en présentiel :\n\n- **Formation tech** : 8 séances de 2 h sur 4 semaines, du 9 au 31 janvier 2027, le samedi et le dimanche de 18 h à 20 h. Domaine, serveur, aaPanel, Node.js, IA locale, Claude et Claude Code. **75 000 FCFA**, 50 000 FCFA pour les étudiants. 15 places.',
       actions: () => [{ label: 'Formation tech', href: 'https://mintaservices.com/academy/bamako.html' }]
     }
   };
