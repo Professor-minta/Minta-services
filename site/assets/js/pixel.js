@@ -1,6 +1,6 @@
 (() => {
   // Identifiant du Pixel Meta (Gestionnaire d'événements > Sources de données). Laisser vide pour désactiver.
-  const PIXEL_ID = '';
+  const PIXEL_ID = '1153082310797844';
   window.mintaPixel = () => {};
   if (!/^\d{10,20}$/.test(PIXEL_ID)) return;
   /* eslint-disable */
