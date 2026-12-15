@@ -46,7 +46,7 @@
       form.replaceChildren(ok);
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err) {
-      erreur.replaceChildren(document.createTextNode(`${err.message} `), el('a', { href: wa(`Bonjour Minta Services, je souhaite : ${libelleChoisi}. Mon nom : ${data.nom || ''}.`), target: '_blank', rel: 'noopener', textContent: 'Envoyer la demande sur WhatsApp' }));
+      erreur.replaceChildren(document.createTextNode(`${err.message} `), el('a', { href: wa([`Bonjour Minta Services, je souhaite : ${libelleChoisi}.`, `Nom : ${data.nom || ''}`, `WhatsApp : ${data.whatsapp || ''}`, data.ville && `Ville : ${data.ville}`, data.note && `Précisions : ${data.note}`].filter(Boolean).join('\n')), target: '_blank', rel: 'noopener', textContent: 'Envoyer la demande sur WhatsApp' }));
       bouton.disabled = false;
       bouton.textContent = form.dataset.bouton;
     }
