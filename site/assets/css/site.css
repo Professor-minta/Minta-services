@@ -713,3 +713,7 @@ a.contact-item:hover { border-color: var(--blue); }
 .une-corps p { margin: 0; color: var(--mute-l); font-size: 15.5px; flex: 1; }
 .une-corps .btn { align-self: stretch; white-space: nowrap; font-size: 15.5px; padding-inline: 14px; }
 @media (prefers-reduced-motion: reduce) { .ticker div { animation: none; } .une-rail { scroll-behavior: auto; } .une-carte, .une-img img { transition: none; } }
+.lien-partenaire { margin: 12px 0 0; color: #475569; font-size: 14px; line-height: 1.45; text-align: center; }
+.lien-partenaire a { color: var(--blue); font-weight: 700; text-decoration: underline; }
+.lien-partenaire small { display: block; margin-top: 2px; color: #64748b; font-size: 12px; }
+.service .lien-partenaire { text-align: left; }
