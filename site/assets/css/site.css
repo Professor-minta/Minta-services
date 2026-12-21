@@ -717,3 +717,23 @@ a.contact-item:hover { border-color: var(--blue); }
 .lien-partenaire a { color: var(--blue); font-weight: 700; text-decoration: underline; }
 .lien-partenaire small { display: block; margin-top: 2px; color: #64748b; font-size: 12px; }
 .service .lien-partenaire { text-align: left; }
+
+/* Accueil centré : logo flottant en premier */
+.hero-centre .hero-in { grid-template-columns: 1fr !important; justify-items: center; text-align: center; max-width: 980px; gap: 6px; padding-top: clamp(18px, 4vw, 48px); }
+.hero-centre .hero-art { order: -1; }
+.hero-centre .hero-orbite { width: min(100%, 560px); }
+.hero-centre .hero-text { display: flex; flex-direction: column; align-items: center; }
+.hero-centre h1 { max-width: 17ch; margin-inline: auto; }
+.hero-centre .hero-lead { margin: 22px auto 30px; max-width: 38em; }
+.hero-centre .actions { justify-content: center; }
+.hero-centre .proof { width: 100%; text-align: center; }
+.hero-surtitre { margin: 0 0 18px; color: #c7d4ee; font-size: clamp(12px, 1.4vw, 14px); font-weight: 700; letter-spacing: .22em; text-transform: uppercase; line-height: 1.7; animation: entre .8s .1s cubic-bezier(.2, .8, .3, 1) both; }
+.hero-surtitre span { display: block; color: #fdba74; letter-spacing: .16em; font-size: .92em; }
+@media (prefers-reduced-motion: reduce) { .hero-surtitre { animation: none; } }
+.hero-centre .carte-flottante { text-align: left; }
+@media (min-width: 1000px) {
+  .hero-centre .hero-orbite { width: 500px; }
+  .hero-centre .c1 { left: -34%; top: 10%; } .hero-centre .c2 { right: -34%; top: 4%; }
+  .hero-centre .c3 { left: -38%; top: 58%; } .hero-centre .c4 { right: -38%; top: 64%; }
+}
+@media (max-width: 560px) { .hero-surtitre { letter-spacing: .14em; font-size: 11.5px; } .hero-surtitre span { letter-spacing: .1em; } }

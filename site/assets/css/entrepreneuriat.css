@@ -1,5 +1,5 @@
 .ent-hero { background: radial-gradient(ellipse at 80% 40%, rgba(242, 155, 56, .16), transparent 55%), radial-gradient(ellipse at 95% 90%, rgba(92, 198, 204, .14), transparent 50%), var(--night); }
-.ent-hero h1 { max-width: 16ch; }
+.ent-hero h1 { max-width: 17ch; }
 .ent-badge { display: grid; place-items: center; padding: 10px 0 20px; }
 .ent-badge img { width: min(78vw, 400px); height: auto; border-radius: 50%; box-shadow: 0 0 0 10px rgba(255, 255, 255, .04), 0 40px 90px -30px rgba(242, 155, 56, .55); }
 .mali-band { display: grid; grid-template-columns: repeat(3, 1fr); height: 6px; }
