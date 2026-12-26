@@ -1,18 +1,57 @@
-# Minta Services : mintaservices.com
+<div align="center">
 
-Site principal de **Minta Services**, African Technology Solution (Missira, Ségou, Mali).
+<a href="https://mintaservices.com"><img src="assets/readme/banniere.svg" width="100%" alt="Minta Services : serveurs, cloud et intelligence artificielle"></a>
 
-Le dossier `site/` contient tout ce qui va dans le dossier du site sur le serveur : la page d'accueil, les styles, le script et les logos de chaque marque.
+### Minta Services · African Technology Solution
 
-| Marque | Logo | Adresse | E-mail |
-|---|---|---|---|
-| Minta Services | `site/assets/logos/minta-services.webp` | mintaservices.com | contact@mintaservices.com |
-| Mande-IA | `site/assets/logos/mande-ia.webp` | ia.mintaservices.com | ia@mintaservices.com |
-| Minta Academy | `site/assets/logos/minta-academy.webp` | mintaservices.com/academy | academy@mintaservices.com |
-| Data-Collections | `site/assets/logos/data-collections.webp` | data.mintaservices.com | data@mintaservices.com |
-| Minta Entrepreneurship | `site/assets/logos/entrepreneurship.webp` | mintaservices.com/entrepreneuriat | entrepreneuriat@mintaservices.com |
+*Serveurs, sites web, domaines, e-mails pro et intelligence artificielle, installés et suivis pour vous.*
 
-Fondateur : Professeur Issa Minta, contact@mintaservices.com.
+<a href="https://mintaservices.com"><img src="https://img.shields.io/badge/mintaservices.com-ffb700?style=for-the-badge&labelColor=07090f" alt="mintaservices.com"></a>
+<a href="https://wa.me/22377295259"><img src="https://img.shields.io/badge/WhatsApp_+223_77_29_52_59-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=07090f" alt="WhatsApp"></a>
+<a href="mailto:contact@mintaservices.com"><img src="https://img.shields.io/badge/contact@mintaservices.com-00e5ff?style=for-the-badge&labelColor=07090f" alt="E-mail"></a>
+<a href="https://ia.mintaservices.com"><img src="https://img.shields.io/badge/Essayer_Mande--IA-a78bfa?style=for-the-badge&labelColor=07090f" alt="Mande-IA"></a>
+<a href="https://mintaservices.com/academy/"><img src="https://img.shields.io/badge/Minta_Academy-e8953a?style=for-the-badge&labelColor=07090f" alt="Minta Academy"></a>
+
+</div>
+
+## ✦ Nos services
+
+<table>
+<tr>
+<td width="50%"><a href="https://mintaservices.com/#aapanel"><img src="assets/readme/carte-aapanel.svg" width="100%" alt="aaPanel : serveur géré"></a></td>
+<td width="50%"><a href="https://mintaservices.com/#x-ui"><img src="assets/readme/carte-3xui.svg" width="100%" alt="3X-UI : réseau privé"></a></td>
+</tr>
+<tr>
+<td><a href="https://mintaservices.com/#services"><img src="assets/readme/carte-sites.svg" width="100%" alt="Sites web"></a></td>
+<td><a href="https://mintaservices.com/#services"><img src="assets/readme/carte-domaines.svg" width="100%" alt="Domaines et e-mail pro"></a></td>
+</tr>
+<tr>
+<td><a href="https://ia.mintaservices.com"><img src="assets/readme/carte-mande-ia.svg" width="100%" alt="Mande-IA"></a></td>
+<td><a href="https://mintaservices.com/academy/"><img src="assets/readme/carte-academy.svg" width="100%" alt="Minta Academy"></a></td>
+</tr>
+<tr>
+<td><a href="https://mintaservices.com/entrepreneuriat/"><img src="assets/readme/carte-entrepreneuriat.svg" width="100%" alt="Minta Entrepreneurship"></a></td>
+<td><a href="https://data.mintaservices.com"><img src="assets/readme/carte-data.svg" width="100%" alt="Data-Collections"></a></td>
+</tr>
+</table>
+
+<a href="https://mintaservices.com/#serveurs"><img src="assets/readme/serveurs.svg" width="100%" alt="Serveurs VPS dès 6 000 FCFA par mois"></a>
+
+## ✦ Nos marques et contacts
+
+| Marque | Adresse | E-mail |
+|---|---|---|
+| Minta Services | [mintaservices.com](https://mintaservices.com) | contact@mintaservices.com |
+| Mande-IA | [ia.mintaservices.com](https://ia.mintaservices.com) | ia@mintaservices.com |
+| Minta Academy | [mintaservices.com/academy](https://mintaservices.com/academy/) | academy@mintaservices.com |
+| Data-Collections | [data.mintaservices.com](https://data.mintaservices.com) | data@mintaservices.com |
+| Minta Entrepreneurship | [mintaservices.com/entrepreneuriat](https://mintaservices.com/entrepreneuriat/) | entrepreneuriat@mintaservices.com |
+
+Investisseurs, programmes et développeurs : issa@mintaservices.com.
+
+## ✦ Ce dépôt
+
+Le dossier `site/` contient tout ce qui va dans le dossier du site sur le serveur : la page d'accueil, les styles, le script et les logos de chaque marque (`site/assets/logos/`). Les images de cette page sont dans `assets/readme/` : pour changer un texte ou un prix, modifie `outils/generer-readme.py`, puis lance `python3 outils/generer-readme.py`.
 
 ## Mettre le site en ligne (aaPanel)
 
