@@ -737,3 +737,8 @@ a.contact-item:hover { border-color: var(--blue); }
   .hero-centre .c3 { left: -38%; top: 58%; } .hero-centre .c4 { right: -38%; top: 64%; }
 }
 @media (max-width: 560px) { .hero-surtitre { letter-spacing: .14em; font-size: 11.5px; } .hero-surtitre span { letter-spacing: .1em; } }
+#demo-mande-ia { margin-bottom: 44px; scroll-margin-top: 90px; }
+#demo-mande-ia .feature-text .pilier-tag { margin: 0 0 6px; }
+#demo-mande-ia .feature-text p:not(.pilier-tag) { margin: 10px 0 20px; }
+.btn-lien { display: inline-block; margin: 12px 0 0 18px; color: var(--teal-bright); font-weight: 600; text-underline-offset: 3px; }
+@media (max-width: 520px) { .btn-lien { display: block; margin: 14px 0 0; } }
