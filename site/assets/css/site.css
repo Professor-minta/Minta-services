@@ -742,3 +742,9 @@ a.contact-item:hover { border-color: var(--blue); }
 #demo-mande-ia .feature-text p:not(.pilier-tag) { margin: 10px 0 20px; }
 .btn-lien { display: inline-block; margin: 12px 0 0 18px; color: var(--teal-bright); font-weight: 600; text-underline-offset: 3px; }
 @media (max-width: 520px) { .btn-lien { display: block; margin: 14px 0 0; } }
+@media (min-width: 760px) { .shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; } }
+.video-thumb.video-vertical { aspect-ratio: 9 / 16; }
+.short .lien-partenaire { margin-top: 6px; }
+.short .lien-partenaire small { display: block; font-size: 12.5px; color: var(--mute-d); }
+.bande-video { margin: 16px 0 0; }
+.bande-video a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
