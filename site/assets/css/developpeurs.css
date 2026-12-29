@@ -174,3 +174,20 @@ details > form { padding-top: 12px; }
 .nos-sites { background: var(--marine); padding: 18px clamp(14px, 3vw, 28px); }
 .nos-sites nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .nos-sites a { color: #dbe5f7; padding: 8px 0; }
+.haut-compte .haut-admin { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border-radius: 10px; background: #22d3e6; color: #04121c; font-weight: 700; text-decoration: none; }
+.diag { display: grid; gap: 16px; padding: clamp(18px, 3vw, 28px); border-radius: 16px; background: #07111f; color: #e8eef5; }
+.diag-resume { color: #7fe3f0; }
+.diag ul { list-style: none; margin: 0; padding: 0; }
+.diag-etats { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.diag-etats li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-content: start; padding: 14px 16px; border: 1px solid #1f3349; border-radius: 12px; background: #0e1c2e; }
+.diag-etats li > span { color: #22d3e6; font-weight: 700; }
+.diag-etats p { grid-column: 1 / -1; color: #b4c2d1; overflow-wrap: anywhere; }
+.diag-etats .erreur { border-color: #e5555a; color: inherit; font-weight: inherit; }
+.diag-etats .erreur > span { color: #ff8f93; }
+.diag-etats .faire { color: #fcd116; }
+.diag-journal { max-height: 420px; overflow: auto; }
+.diag-journal li { display: grid; gap: 1px; padding: 10px 0; border-top: 1px solid #1f3349; overflow-wrap: anywhere; }
+.diag-journal time, .diag-journal small { color: #9db0c3; font-size: 14px; }
+.diag-journal .alerte span { color: #ff8f93; }
+@media (max-width: 620px) { .haut-compte { gap: 8px; } .haut-compte .haut-admin, .haut-compte button { padding: 6px 11px; } }
+@media (max-width: 620px) { .haut:has(.haut-compte button) .haut-titre { display: none; } }

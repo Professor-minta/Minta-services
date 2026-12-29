@@ -100,6 +100,7 @@
 
   function ecranCompte(mode = 'creer', emailConnu = '') {
     const creer = mode === 'creer';
+    const admin = mode === 'admin';
     const email = h('input', { type: 'email', name: 'email', autocomplete: 'email', required: true, value: emailConnu });
     const lienMode = (texte, cible) => { const b = h('button', { type: 'button', className: 'lien' }, texte); b.addEventListener('click', () => { ecranCompte(cible, email.value); $('inscription').querySelector('input').focus(); }); return b; };
     if (mode === 'oubli') {
@@ -108,14 +109,14 @@
         f.replaceWith(h('p', {}, r.message, ' Choisissez votre nouveau mot de passe, puis revenez sur cette page.'));
       }), lienMode('Revenir à la connexion', 'connexion'));
     }
-    entree(0, creer ? 'Créer mon compte' : 'Me connecter',
-      h('p', { className: 'doux' }, creer ? `Le droit d’entrée est de ${fcfa(etat.prix)}, une seule fois. L’espace s’ouvre seulement après le paiement confirmé.` : 'Le même compte sert pour Mande-IA et pour le Developer Dashboard.'),
+    entree(admin ? null : 0, creer ? 'Créer mon compte' : admin ? 'Entrée administrateur' : 'Me connecter',
+      h('p', { className: 'doux' }, creer ? `Le droit d’entrée est de ${fcfa(etat.prix)}, une seule fois. L’espace s’ouvre seulement après le paiement confirmé.` : admin ? 'Réservé au Professeur Minta. Entrez avec l’e-mail et le mot de passe de votre compte Mande-IA.' : 'Le même compte sert pour Mande-IA et pour le Developer Dashboard.'),
       formulaire([
         creer && champ('Nom complet', h('input', { name: 'nom', autocomplete: 'name', required: true })),
         champ('E-mail', email),
         creer && champ('Téléphone', h('input', { type: 'tel', name: 'telephone', autocomplete: 'tel', required: true, placeholder: '+223 70 00 00 00' })),
         champ('Mot de passe', h('input', { type: 'password', name: 'motdepasse', autocomplete: creer ? 'new-password' : 'current-password', required: true }), creer && '8 caractères au minimum'),
-        envoi(creer ? 'Créer mon compte' : 'Me connecter')
+        envoi(creer ? 'Créer mon compte' : admin ? 'Entrer' : 'Me connecter')
       ], async (d) => {
         const telephone = String(d.get('telephone') || '');
         if (creer && telephone.replace(/\D/g, '').length < 8) throw new Error('Entrez votre numéro de téléphone.');
@@ -126,8 +127,9 @@
           throw e;
         }
         await demarrer();
+        if (admin && !etat.proprietaire) { history.replaceState(null, '', location.pathname); avis('Ce compte n’est pas administrateur.', true); }
       }),
-      h('div', { className: 'rang' }, creer ? lienMode('J’ai déjà un compte', 'connexion') : [lienMode('Créer un compte', 'creer'), lienMode('Mot de passe oublié', 'oubli')]));
+      h('div', { className: 'rang' }, creer ? lienMode('J’ai déjà un compte', 'connexion') : [!admin && lienMode('Créer un compte', 'creer'), lienMode('Mot de passe oublié', 'oubli')]));
   }
 
   function formulaireProfil(texteBouton, apres) {
@@ -286,6 +288,7 @@
       h('p', { className: 'doux petit' }, 'Votre téléphone et votre e-mail ne sont visibles que par Minta Services.'))],
     carte: ['Ma carte', pageCarte],
     profil: ['Mon profil', () => page('Mon profil', `Connecté avec ${etat.compte.email}`, h('div', { className: 'bloc' }, formulaireProfil('Enregistrer mon profil', async () => { etat = await api('/api/developers/etat'); await recharger(); entete(); afficher(); avis('Profil enregistré.'); })))],
+    admin: ['Administration', pageAdmin, true],
     scanner: ['Scanner une carte', pageScanner, true],
     inscriptions: ['Inscriptions', pageInscriptions, true]
   };
@@ -436,9 +439,29 @@
     return page('Inscriptions', 'Qui est inscrit, qui a payé et qui est en ligne.', h('div', { className: 'rang' }, externe(`${API}/admin/paiements`, 'Valider les paiements', 'btn fort')), zone);
   }
 
+  function pageAdmin() {
+    const zone = h('section', { className: 'diag', 'aria-label': 'Diagnostic' }, h('p', {}, 'Vérification en cours…'));
+    const charger = async () => {
+      const { etats, chiffres: c, journal } = await api('/api/developers/diagnostic');
+      const pannes = etats.filter((e) => e.etat !== 'ok').length;
+      zone.replaceChildren(
+        h('div', { className: 'rang' }, h('h2', {}, pannes ? `${pannes} à vérifier sur ${etats.length}` : 'Tout fonctionne'), h('span', { className: 'pousse' }, bouton('Vérifier encore', 'mini', charger))),
+        h('p', { className: 'diag-resume' }, `${pluriel(c.membres, 'membre')}, ${c.enLigne} en ligne, ${pluriel(c.inscrits, 'inscription')}, ${pluriel(c.paiements, 'paiement')} à vérifier`),
+        h('ul', { className: 'diag-etats' }, etats.map((e) => h('li', { className: e.etat }, h('b', {}, e.nom), h('span', {}, e.etat === 'ok' ? 'Fonctionne' : 'Problème'), h('p', {}, e.detail), e.faire && h('p', { className: 'faire' }, `À faire : ${e.faire}`)))),
+        h('h2', {}, 'Ce qui s’est passé'),
+        h('ul', { className: 'diag-journal' }, journal.length ? journal.map((j) => h('li', { className: j.type === 'echec' ? 'alerte' : '' }, h('time', {}, date(j.date)), h('span', {}, j.detail), j.email && h('small', {}, j.email))) : h('li', {}, 'Rien pour le moment. Les connexions et vos changements s’afficheront ici.')));
+    };
+    charger().catch((e) => zone.replaceChildren(h('p', {}, e.message), bouton('Réessayer', 'mini', charger)));
+    return page('Administration', 'Seul votre compte peut ouvrir cette page.',
+      h('div', { className: 'rang' }, h('a', { href: '#inscriptions', className: 'btn fort' }, 'Gérer les membres'), externe(`${API}/admin/paiements`, 'Valider les paiements', 'btn'), h('a', { href: '#scanner', className: 'btn' }, 'Scanner une carte'), h('a', { href: '#accueil', className: 'btn' }, 'Publier une annonce')),
+      zone,
+      h('div', { className: 'rang' }, externe(`${API}/diagnostic`, 'Diagnostic de Mande-IA', 'btn'), externe('https://data.mintaservices.com/admin', 'Admin de Data-Collections', 'btn')));
+  }
+
   function entete() {
     const quitter = bouton('Déconnexion', '', async () => { await api('/api/auth', { action: 'logout' }); history.replaceState(null, '', location.pathname); await demarrer(); });
-    $('compte').replaceChildren(...(etat?.compte ? [h('span', {}, etat.profil?.nom || etat.compte.nom || etat.compte.email), quitter] : []));
+    const admin = (!etat?.compte || etat.proprietaire) && h('a', { href: '#admin', className: 'haut-admin' }, 'Admin');
+    $('compte').replaceChildren(...(admin ? [admin] : []), ...(etat?.compte ? [h('span', {}, etat.profil?.nom || etat.compte.nom || etat.compte.email), quitter] : []));
   }
   const ouvertes = () => Object.entries(PAGES).filter(([, p]) => !p[2] || etat.proprietaire);
   function afficher() {
@@ -454,7 +477,7 @@
     const actif = menu.querySelector('[aria-current]'); menu.scrollLeft = actif.offsetLeft - 60;
     vue.replaceChildren(PAGES[cle][1]());
   }
-  window.addEventListener('hashchange', () => { afficher(); window.scrollTo(0, 0); vue.querySelector('h1')?.focus({ preventScroll: true }); });
+  window.addEventListener('hashchange', () => { if (etat?.etape === 'compte' && location.hash === '#admin') { ecranCompte('admin'); $('inscription').scrollIntoView({ block: 'start' }); return; } afficher(); window.scrollTo(0, 0); vue.querySelector('h1')?.focus({ preventScroll: true }); });
   window.addEventListener('pagehide', arreterCamera);
   setInterval(battement, 60000);
   document.addEventListener('visibilitychange', battement);
@@ -468,7 +491,8 @@
       let email = '';
       try { email = sessionStorage.getItem('dev-email') || ''; sessionStorage.removeItem('dev-email'); } catch {}
       const cible = location.hash.slice(1);
-      ecranCompte(cible === 'connexion' ? 'connexion' : 'creer', email);
+      ecranCompte(['connexion', 'admin'].includes(cible) ? cible : 'creer', email);
+      if (cible === 'admin') $('inscription').scrollIntoView({ block: 'start' });
       if (['connexion', 'inscription'].includes(cible)) { history.replaceState(null, '', location.pathname); $('inscription').scrollIntoView({ block: 'start' }); }
       return;
     }
