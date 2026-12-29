@@ -355,7 +355,7 @@
     x.strokeStyle = '#f28c28'; x.lineWidth = 42; x.beginPath(); x.ellipse(1256, 262, 450, 195, -0.56, 0, Math.PI * 2); x.stroke();
     x.drawImage(logo, 66, 66, 534, 89);
     x.fillStyle = '#d5def0'; police(400, 40); let y = 220; for (const l of couper(MERCI, 660)) { x.fillText(l, 66, y); y += 54; }
-    x.fillStyle = '#fff'; police(800, 82, true); y += 96; for (const l of couper(p.nom, 720).slice(0, 2)) { x.fillText(l, 66, y, 900); y += 92; }
+    x.fillStyle = '#fff'; let taille = 82; let nom; do { police(800, taille, true); nom = couper(p.nom, 720); taille -= 4; } while (taille > 24 && (nom.length > 2 || nom.some((l) => x.measureText(l).width > 900))); y += 96; for (const l of nom) { x.fillText(l, 66, y, 900); y += 92; }
     x.fillStyle = '#ffc98d'; police(700, 44); x.fillText(role, 66, y - 14); y += 62;
     for (const [t, v] of [['Utilisateur', `@${p.pseudo}`], ['Téléphone', p.whatsapp], ['E-mail', etat.compte.email]]) { police(400, 42); x.fillStyle = '#aebddb'; x.fillText(t, 66, y); x.fillStyle = '#fff'; x.fillText(v, 300, y, 690); y += 60; }
     x.fillStyle = '#fff'; x.fillRect(0, 960, 1050, 760);
@@ -378,7 +378,9 @@
       navigator.vibrate?.(r.ok ? 120 : [120, 80, 120]);
       verdict.replaceChildren(h('div', { className: `verdict ${r.ok ? 'oui' : 'non'}` }, h('strong', {}, r.ok ? 'OK' : 'Non'), r.nom && h('p', {}, h('b', {}, r.nom), ` @${r.pseudo}, ${numeroLisible(r.numero)}`), h('p', {}, r.ok ? (r.dejaVu ? `Attention : cette carte est déjà passée à ${date(r.dejaVu, { hour: '2-digit', minute: '2-digit' })}.` : 'Membre confirmé, il peut entrer.') : r.raison)));
     };
+    const eteindre = () => { arreterCamera(); cadre.replaceChildren(h('p', {}, 'La caméra est éteinte.')); demarrerCamera.textContent = 'Allumer la caméra'; };
     const demarrerCamera = bouton('Allumer la caméra', 'fort', async () => {
+      if (camera?.flux?.active) return eteindre();
       arreterCamera();
       const session = { actif: true }; camera = session;
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('Ce navigateur ne donne pas accès à la caméra. Tapez le numéro.');
@@ -392,6 +394,7 @@
       const video = h('video', { muted: true, playsInline: true, srcObject: flux });
       cadre.replaceChildren(video, h('span', { className: 'viseur' }));
       await video.play();
+      demarrerCamera.textContent = 'Éteindre la caméra';
       const toile = document.createElement('canvas'); const x = toile.getContext('2d', { willReadFrequently: true });
       let dernier = ''; let vuLe = 0;
       const lire = async () => {
