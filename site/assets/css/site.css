@@ -759,3 +759,5 @@ a.contact-item:hover { border-color: var(--blue); }
 .parcours-note { font-size: 12.5px; margin-top: 10px; }
 .videos-parcours { margin: 0 0 28px; }
 .videos-parcours a { font-weight: 700; text-underline-offset: 3px; }
+.parcours-sous { margin: 10px 0 0; padding-left: 1.1em; color: #475569; }
+.parcours-sous li { margin: 4px 0; }
