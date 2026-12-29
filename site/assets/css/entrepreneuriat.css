@@ -44,3 +44,4 @@
 .ent-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .ent-photo .ent-photo-logo { position: absolute; left: 16px; bottom: 16px; width: 72px; height: 72px; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 4px rgba(255, 255, 255, .85); }
 .ent-hero .vt-slogan { margin-top: 18px; }
+@media (max-width: 380px) { .ent-page .brand-text strong { font-size: 12px; } }
