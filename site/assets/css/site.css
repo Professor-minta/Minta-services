@@ -770,4 +770,4 @@ a.contact-item:hover { border-color: var(--blue); }
   .brand-text strong { font-size: 15px; }
 }
 @media (min-width: 1440px) { .nav a { font-size: 14.2px; padding-inline: 7px; } }
-@media (max-width: 380px) { .brand-text strong { font-size: 12px; font-stretch: 100%; letter-spacing: 0; overflow-wrap: anywhere; } .brand { gap: 7px; min-width: 0; } .brand-text { min-width: 0; } .top-in { gap: 8px; } .vt-duo { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 380px) { .top .brand { gap: 7px; min-width: 0; flex-shrink: 1; } .top .brand-text strong { font-size: 12px; font-stretch: 100%; letter-spacing: 0; } .top-in { gap: 8px; } .vt-duo { grid-template-columns: minmax(0, 1fr); } }
