@@ -18,8 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,700;125,700;125,800&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=18">
+<link rel="stylesheet" href="assets/css/site.css?v=19">
 <link rel="stylesheet" href="assets/css/vitrine.css?v=2">
+<link rel="stylesheet" href="assets/css/acces-developpeur.css?v=1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +65,7 @@
       <a class="nav-demo" href="#maquette-gratuite">Site démo</a>
       <a href="#offres">Prix</a>
       <a href="academy/">Academy</a>
+      <a href="#developer-dashboard">Développeurs</a>
       <a href="entrepreneuriat/">Entrepreneuriat</a>
       <a href="#contact">Contact</a>
       <a class="nav-ia" href="https://ia.mintaservices.com" data-mande-ia=""><img src="assets/logos/mande-ia.webp" alt="" width="22" height="22">Mande-IA</a>
@@ -352,6 +354,26 @@
       <a class="btn btn-orange" href="academy/bamako.html">Voir les dates et s'inscrire</a>
       <a class="btn btn-ligne-bleue" href="academy/">Découvrir Minta Academy</a>
     </div>
+  </div>
+</section>
+
+<section class="da" id="developer-dashboard" aria-labelledby="da-titre">
+  <div class="da-in">
+    <div class="da-texte">
+      <h2 id="da-titre">Developer Dashboard&nbsp;: construisez nos outils avec nous.</h2>
+      <p>Vous créez déjà des sites web, ou vous avez commencé à apprendre ? Entrez dans l'équipe : de vrais projets, des tâches à prendre, vos idées, nos réunions et votre carte de membre avec QR code.</p>
+      <form class="da-forme" action="developers/dashboard/#inscription" data-acces-developpeur>
+        <label for="da-email">Votre e-mail</label>
+        <div class="da-ligne"><input id="da-email" type="email" autocomplete="email" placeholder="nom@gmail.com"><button type="submit">Créer mon compte</button></div>
+        <p class="da-erreur" role="alert"></p>
+        <p class="da-regle">Pour entrer, créez votre compte, remplissez votre profil, puis réglez le droit d'entrée. L'espace s'ouvre quand le paiement est confirmé. Déjà membre ? <a href="developers/dashboard/#connexion">Me connecter</a></p>
+        <p class="da-prix"><strong>4 500 FCFA</strong> par personne, une seule fois</p>
+      </form>
+    </div>
+    <figure class="da-carte">
+      <img src="assets/images/photos/carte-developpeur-exemple.webp" alt="Carte développeur Minta Services avec le nom, le numéro de membre et le QR code" width="700" height="1114" loading="lazy">
+      <figcaption>Exemple de carte de membre</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -1083,6 +1105,12 @@ start .\reports</code></pre>
         <a href="mailto:entrepreneuriat@mintaservices.com">entrepreneuriat@mintaservices.com</a>
       </div>
       <div class="foot-pole">
+        <h3>Developer Dashboard</h3>
+        <p>Construire des outils ensemble</p>
+        <a href="developers/dashboard/">Entrer dans le dashboard</a>
+        <a href="#developer-dashboard">Conditions et prix</a>
+      </div>
+      <div class="foot-pole">
         <h3>Affiliation</h3>
         <p>15 % pendant 12 mois</p>
         <a href="https://ia.mintaservices.com/?mode=affiliation">Devenir affilié</a>
@@ -1094,6 +1122,7 @@ start .\reports</code></pre>
 </footer>
 
 <script src="assets/js/site.js?v=4" defer></script>
+<script src="assets/js/acces-developpeur.js?v=1" defer></script>
 <script src="assets/js/mande-ia-bulle.js?v=4" defer></script>
 <script src="assets/js/pixel.js?v=2" defer></script>
 </body>
