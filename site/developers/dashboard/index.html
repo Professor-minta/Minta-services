@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minta Services Developer Dashboard</title>
+<meta name="description" content="L'espace des développeurs de Minta Services : on construit nos propres outils ensemble. Compte et droit d'entrée de 4 500 FCFA obligatoires.">
+<meta name="theme-color" content="#0b1f4d">
+<link rel="canonical" href="https://mintaservices.com/developers/dashboard/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mintaservices.com/developers/dashboard/">
+<meta property="og:title" content="Minta Services Developer Dashboard">
+<meta property="og:description" content="On construit nos propres outils, ensemble. Pour ceux qui font déjà des sites web ou qui sont sur ce chemin.">
+<meta property="og:image" content="https://mintaservices.com/assets/images/partage.jpg">
+<link rel="icon" href="../../assets/logos/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/logos/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,700;125,700;125,800&display=swap">
+<link rel="stylesheet" href="../../assets/css/developpeurs.css?v=1">
+</head>
+<body>
+<header class="haut">
+  <a class="haut-logo" href="../../" aria-label="Minta Services, retour au site"><img src="../../assets/images/logo-minta-horizontal.webp" alt="Minta Services" width="722" height="120"></a>
+  <span class="haut-titre">Developer Dashboard</span>
+  <span class="haut-compte" id="compte"></span>
+</header>
+
+<div class="cadre" id="cadre">
+  <nav class="menu" id="menu" aria-label="Sections du dashboard" hidden></nav>
+  <main id="contenu">
+    <section class="profil-tete" id="tete">
+      <img class="couverture" id="couverture" src="../../assets/images/photos/solutions-informatiques.webp" alt="" width="1200" height="675">
+      <div class="identite">
+        <img class="portrait" id="portrait" src="../../assets/images/photos/issa-minta-portrait.webp" alt="Issa Minta" width="320" height="320">
+        <div>
+          <p class="identite-nom">Issa Minta</p>
+          <p class="identite-role">Fondateur de Minta Services, ingénieur IA full-stack</p>
+        </div>
+        <a class="identite-lien" href="https://github.com/Professor-minta" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+    <div id="vue"><p class="attente">Chargement…</p></div>
+    <noscript><p class="attente">Activez JavaScript pour ouvrir le dashboard.</p></noscript>
+  </main>
+</div>
+<p class="avis" id="avis" role="status" aria-live="polite" hidden></p>
+
+<script src="../../assets/js/vendor/qrcode-generator-2.0.4.js" defer></script>
+<script src="../../assets/js/developpeurs.js?v=1" defer></script>
+<script src="../../assets/js/pixel.js?v=2" defer></script>
+</body>
+</html>
