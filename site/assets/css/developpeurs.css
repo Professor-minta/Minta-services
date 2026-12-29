@@ -171,3 +171,6 @@ details > form { padding-top: 12px; }
 .photo-membre .point { position: absolute; right: 0; bottom: 0; box-sizing: content-box; border: 2px solid #fff; }
 .presents { display: flex; flex-wrap: wrap; gap: 8px; }
 .groupe { font-weight: 700; }
+.nos-sites { background: var(--marine); padding: 18px clamp(14px, 3vw, 28px); }
+.nos-sites nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.nos-sites a { color: #dbe5f7; padding: 8px 0; }

@@ -464,7 +464,14 @@
     try { etat = await api('/api/developers/etat'); }
     catch (e) { vue.replaceChildren(h('div', { className: 'attente' }, h('p', {}, e.message), bouton('Réessayer', 'bleu', demarrer))); return; }
     entete();
-    if (etat.etape === 'compte') return ecranCompte();
+    if (etat.etape === 'compte') {
+      let email = '';
+      try { email = sessionStorage.getItem('dev-email') || ''; sessionStorage.removeItem('dev-email'); } catch {}
+      const cible = location.hash.slice(1);
+      ecranCompte(cible === 'connexion' ? 'connexion' : 'creer', email);
+      if (['connexion', 'inscription'].includes(cible)) { history.replaceState(null, '', location.pathname); $('inscription').scrollIntoView({ block: 'start' }); }
+      return;
+    }
     if (etat.etape === 'profil') return entree(1, 'Mon profil de développeur', h('p', { className: 'doux' }, 'Votre niveau et vos connaissances aident à former les équipes. Vous débutez complètement ? Commencez par ', h('a', { href: '../../academy/' }, 'Minta Academy'), '.'), formulaireProfil('Continuer vers le paiement', async () => { await demarrer(); $('inscription')?.scrollIntoView({ block: 'start' }); }));
     if (etat.etape === 'paiement') return ecranPaiement();
     if (etat.etape === 'suspendu') return entree(null, 'Accès fermé', h('p', {}, 'Votre accès au dashboard est fermé. Écrivez-nous si vous pensez que c’est une erreur.'), externe(whatsapp(`Bonjour, mon accès au Developer Dashboard est fermé. Mon compte : ${etat.compte.email}`), 'Écrire sur WhatsApp', 'btn wa'));

@@ -1,0 +1,24 @@
+.da { background: #0b1f4d; color: #fff; padding: clamp(56px, 8vw, 100px) 0; overflow: hidden; }
+.da-in { width: min(1160px, 100% - 40px); margin: 0 auto; display: grid; gap: clamp(34px, 5vw, 72px); align-items: center; }
+.da h2 { margin: 0; color: #fff; font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.1; text-wrap: balance; }
+.da p { margin: 0; color: #d6e0f5; line-height: 1.55; }
+.da-texte { display: grid; gap: 18px; min-width: 0; }
+.da-texte > p { font-size: 1.08rem; max-width: 60ch; }
+.da-forme { display: grid; gap: 10px; background: #fff; border-radius: 18px; padding: clamp(18px, 3vw, 26px); max-width: 580px; margin: 0; }
+.da-forme label { font-weight: 700; color: #0b1f4d; }
+.da-ligne { display: flex; flex-wrap: wrap; gap: 10px; }
+.da-ligne input { flex: 1 1 220px; min-width: 0; min-height: 52px; padding: 10px 14px; font: inherit; font-size: 16px; color: #0f2557; background: #fff; border: 1.5px solid #b9c3d6; border-radius: 10px; }
+.da-ligne button { flex: 0 1 auto; min-height: 52px; padding: 10px 22px; font: inherit; font-weight: 700; color: #1d1205; background: #f28c28; border: 0; border-radius: 10px; cursor: pointer; }
+.da-ligne button:hover { background: #ffa347; }
+.da-forme :focus-visible, .da a:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.da .da-erreur { color: #b91c1c; font-weight: 700; font-size: 15px; }
+.da .da-erreur:empty { display: none; }
+.da .da-regle { color: #41506b; font-size: 15px; }
+.da .da-prix { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; color: #41506b; padding-top: 12px; border-top: 1px solid #dfe5ef; }
+.da-prix strong { font-size: 1.7rem; line-height: 1.2; color: #0b1f4d; }
+.da-forme a { color: #1d4fd8; }
+.da-carte { margin: 0; display: grid; gap: 12px; justify-items: center; }
+.da-carte img { width: min(300px, 74vw); height: auto; border-radius: 22px; transform: rotate(-3deg); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .16); }
+.da-carte figcaption { margin-top: 12px; font-size: 14px; color: #aebddb; text-align: center; }
+@media (min-width: 900px) { .da-in { grid-template-columns: 1.35fr 1fr; } }
+.da-regle a { white-space: nowrap; }
