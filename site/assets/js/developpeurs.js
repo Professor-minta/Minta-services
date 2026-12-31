@@ -87,8 +87,12 @@
         ['Une carte développeur', 'Votre numéro et votre QR code, à présenter à l’entrée de nos réunions.'],
         ['Les annonces de Minta Services', 'Les réunions, les liens et les nouveautés, au même endroit.']
       ].map(([t, d]) => h('li', {}, h('strong', {}, t), h('span', { className: 'doux' }, d)))),
+      lienLivre(),
       h('img', { className: 'grande-photo', src: `${BASE}images/photos/issa-minta-formation.webp`, srcset: `${BASE}images/photos/issa-minta-formation-720.webp 720w, ${BASE}images/photos/issa-minta-formation.webp 1080w`, sizes: '(min-width: 960px) 560px, 92vw', alt: 'Issa Minta devant l’écran de Minta Academy', width: 1080, height: 607, loading: 'lazy' }));
   }
+  const lienLivre = () => h('section', { className: 'bloc livre-lien' },
+    h('img', { src: `${BASE}images/livre/couverture.webp`, alt: '', width: 640, height: 906, loading: 'lazy' }),
+    h('div', {}, h('h2', {}, 'Le livre d’architecture'), h('p', {}, 'Construire sa plateforme web et son assistant IA, du nom de domaine au premier paiement. 27 chapitres en PDF, avec l’exemple de Minta Services.'), h('a', { href: '../livre/', className: 'btn bleu' }, etat.proprietaire ? 'Gérer la vente du livre' : 'Voir le livre')));
   function allerInscription() { const b = h('button', { type: 'button', className: 'fort aller' }, 'Aller à mon inscription'); b.addEventListener('click', () => $('inscription').scrollIntoView({ block: 'start' })); return b; }
   function etapes(position) {
     return h('ol', { className: 'etapes' }, ['Compte', 'Profil', 'Paiement'].map((t, i) => h('li', { className: i < position ? 'fait' : i === position ? 'ici' : '', 'aria-current': i === position ? 'step' : null }, t)));
@@ -272,6 +276,7 @@
         h('details', {}, h('summary', {}, 'Ajouter une tâche'), formulaire([champ('Ce qu’il faut faire', h('input', { name: 'titre', maxLength: 160 })), envoi('Ajouter la tâche', 'bleu')], async (d) => puis('/api/developers/taches', { projet: p.id, titre: d.get('titre') }, 'Tâche ajoutée.')())),
         etat.proprietaire && h('details', {}, h('summary', {}, 'Modifier ce projet'), formulaireProjet(p)))),
       etat.proprietaire && h('details', { className: 'bloc' }, h('summary', {}, 'Créer un projet'), formulaireProjet()))],
+    livre: ['Livre', () => page('Livre', 'Se vend à part. Il s’ouvre avec le même compte.', lienLivre())],
     idees: ['Idées', () => page('Idées', 'Quel outil devons-nous construire ensuite ? Votez pour décider.',
       h('details', { className: 'bloc', open: !tableau.idees.length }, h('summary', {}, 'Proposer une idée'), formulaire([champ('Nom de l’outil', h('input', { name: 'titre', maxLength: 100 })), champ('À quoi il sert, et pour qui', h('textarea', { name: 'detail', maxLength: 1000 })), envoi('Proposer l’idée')], async (d) => puis('/api/developers/idees', Object.fromEntries(d), 'Idée proposée.')())),
       tableau.idees.length ? h('div', { className: 'bloc' }, h('ul', { className: 'liste' }, tableau.idees.map((i) => {
