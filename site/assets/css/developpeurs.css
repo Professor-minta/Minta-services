@@ -191,3 +191,24 @@ details > form { padding-top: 12px; }
 .diag-journal .alerte span { color: #ff8f93; }
 @media (max-width: 620px) { .haut-compte { gap: 8px; } .haut-compte .haut-admin, .haut-compte button { padding: 6px 11px; } }
 @media (max-width: 620px) { .haut:has(.haut-compte button) .haut-titre { display: none; } }
+
+/* Le livre */
+.haut a.haut-titre { color: #fff; text-decoration: none; }
+.livre { max-width: 1280px; margin: 0 auto; padding: 34px clamp(16px, 3.4vw, 40px) 64px; display: grid; gap: 56px; }
+.livre-tete { display: grid; gap: 28px; align-items: start; }
+.livre-couverture { width: min(230px, 62vw); border-radius: 6px; border: 1px solid var(--ligne); box-shadow: 0 26px 50px -26px rgba(11, 31, 77, .6); }
+.livre-texte { display: grid; gap: 18px; }
+.livre-texte > p { font-size: 1.1rem; max-width: 34em; color: #33425f; }
+.livre-texte h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.livre-parties { display: grid; gap: 28px 40px; margin-top: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.livre-parties h3 { padding-bottom: 8px; border-bottom: 3px solid var(--orange); }
+.livre-parties ol { margin: 0; padding-left: 1.9em; }
+.livre-parties li { padding: 8px 0; }
+.livre-parties li::marker { font-weight: 700; color: var(--bleu); }
+.livre-admin { display: grid; gap: 14px; border-top: 1px solid var(--ligne); padding-top: 18px; }
+.livre-lien { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: start; }
+.livre-lien > div { display: grid; gap: 12px; justify-items: start; }
+.livre-lien img { border-radius: 4px; border: 1px solid var(--ligne); }
+@media (min-width: 700px) { .livre-tete { grid-template-columns: 230px 1fr; } .livre-tete .panneau { grid-column: 1 / -1; } }
+@media (min-width: 1100px) { .livre-tete { grid-template-columns: 230px 1fr 400px; gap: 40px; } .livre-tete .panneau { grid-column: auto; } }
+@media (max-width: 699px) { .livre-tete .panneau { order: 2; } .livre-texte { order: 3; display: contents; } .livre-texte h1 { order: 0; } .livre-texte > p { order: 1; } .livre-texte .dedans { order: 3; } .livre-couverture { order: 1; justify-self: center; } }
